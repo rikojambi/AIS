@@ -1,0 +1,35 @@
+{
+  "name": "assessment-intelligence-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @ais/api",
+    "dev:web": "npm run dev --workspace @ais/web",
+    "build": "npm run build --workspace @ais/shared && npm run build --workspace @ais/schema && npm run build --workspace @ais/api && npm run build --workspace @ais/web",
+    "start": "npm run start --workspace @ais/api",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:setup": "npm run db:generate && npm run seed --workspace @ais/api",
+    "db:seed": "npm run seed --workspace @ais/api",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "typecheck": "npm run typecheck --workspace @ais/shared && npm run typecheck --workspace @ais/schema && npm run typecheck --workspace @ais/api && npm run typecheck --workspace @ais/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "concurrently": "^9.2.1",
+    "drizzle-kit": "^0.31.8",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
